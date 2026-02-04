@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Valentine - Ala</title>
+    <style>
+        :root {
+            --primary-red: #ff0040;
+            --dark-red: #7a0019;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* خلفية متحركة بالألوان المتدرجة */
+            background: linear-gradient(45deg, #ff0000, #b30000, #ff4d4d, #990000);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            font-family: 'Poppins', 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* حاوية تأثيرات القلوب الطائرة */
+        #effects-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(255,0,0,0.1);
+            text-align: center;
+            z-index: 10;
+            max-width: 450px;
+            width: 85%;
+            border: 5px solid gold; /* إطار ذهبي فخم */
+            animation: cardPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes cardPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        h1 {
+            color: var(--primary-red);
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 150px; /* مساحة كافية لتكبير الزر */
+        }
+
+        button {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background: linear-gradient(to bottom, #2ecc71, #27ae60);
+            color: white;
+            z-index: 1000;
+        }
+
+        #noBtn {
+            background: linear-gradient(to bottom, #e74c3c, #c0392b);
+            color: white;
+            position: relative;
+        }
+
+        /* تأثير القلوب المتحركة */
+        .floating-heart {
+            position: absolute;
+            bottom: -100px;
+            animation: fly linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        .success-text {
+            font-size: 32px;
+            color: #ff0040;
+            font-weight: 900;
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="effects-container"></div>
+
+    <div class="card" id="mainCard">
+        <h1 id="questionText">Ala, can you be my valentine babe?</h1>
+        <div class="buttons" id="btnContainer">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionText = document.getElementById('questionText');
+        const container = document.getElementById('effects-container');
+        const btnContainer = document.getElementById('btnContainer');
+        
+        let clickCount = 0;
+        let yesSize = 20;
+
+        // دالة إنشاء القلوب والرموز
+        function createHeart(symbol = '❤️') {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = symbol;
+            heart.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 3 + 2;
+            heart.style.animationDuration = duration + 's';
+            heart.style.fontSize = Math.random() * 30 + 15 + 'px';
+            
+            const colors = ['#ffffff', '#ffb3c1', '#ff4d6d', '#fff0f3'];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        // إطلاق قلوب بشكل مستمر في الخلفية
+        setInterval(() => createHeart('❤️'), 200);
+        setInterval(() => createHeart('💖'), 400);
+
+        // خدعة هروب زر "No"
+        const moveNoBtn = () => {
+            if (clickCount < 4) {
+                const x = Math.random() * (window.innerWidth - 150);
+                const y = Math.random() * (window.innerHeight - 100);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+            }
+        };
+
+        noBtn.addEventListener('mouseover', moveNoBtn);
+
+        noBtn.addEventListener('click', () => {
+            clickCount++;
+            
+            // تكبير زر نعم
+            yesSize += 45;
+            yesBtn.style.fontSize = yesSize + 'px';
+            yesBtn.style.padding = (yesSize/1.5) + 'px ' + (yesSize * 1.5) + 'px';
+
+            if (clickCount >= 4) {
+                noBtn.style.display = 'none'; // يختفي تماماً في الضغطة الرابعة
+            } else {
+                moveNoBtn();
+            }
+        });
+
+        // عند الضغط على "Yes"
+        yesBtn.addEventListener('click', () => {
+            questionText.innerHTML = "<div class='success-text'>THANK YOUUUUU LOVEEEEEEEEEE UUUU ❤️😘🌹</div>";
+            btnContainer.style.display = 'none';
+            
+            // انفجار قلوب احتفالي كبير
+            for(let i=0; i<150; i++) {
+                setTimeout(() => {
+                    createHeart('✨');
+                    createHeart('❤️');
+                    createHeart('🔥');
+                    createHeart('💋');
+                }, i * 20);
+            }
+        });
+    </script>
+</body>
+</html>
